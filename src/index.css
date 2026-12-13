@@ -1,0 +1,264 @@
+@import 'tailwindcss';
+
+/* Local fonts (offline): Inter for Latin + numerals, IBM Plex Sans Arabic for Arabic. */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ──────────────────────────────────────────────
+   Primitive: navy #101D2C · navy-2 #1C3549 · gold #D4BB88 · ivory #F8F7F4
+   Semantic tokens switch between light and dark below.            */
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-2: #f1efe9;
+  --surface-3: #e9e5dc;
+  --line: #e3ded3;
+  --line-strong: #cfc8b9;
+  --ink: #101d2c;
+  --ink-2: #4a5768;
+  --ink-3: #737e8c;
+  --brand: #101d2c;
+  --brand-2: #1c3549;
+  --on-brand: #f8f7f4;
+  --gold: #d4bb88;
+  --gold-ink: #7d6331; /* gold for text on light surfaces (AA) */
+  --gold-soft: #f3ecdc;
+  --ok: #1d7a4c;
+  --ok-soft: #e4f2ea;
+  --warn: #a95a0c;
+  --warn-soft: #fbeedd;
+  --bad: #b3261e;
+  --bad-soft: #fbe6e4;
+  --focus: #1c3549;
+  --shadow: 0 1px 2px rgb(16 29 44 / 0.06), 0 4px 16px -8px rgb(16 29 44 / 0.12);
+  --shadow-lg: 0 12px 40px -12px rgb(16 29 44 / 0.35);
+  color-scheme: light;
+}
+.dark {
+  --bg: #0a131d;
+  --surface: #101d2c;
+  --surface-2: #15263a;
+  --surface-3: #1c3549;
+  --line: #1f3347;
+  --line-strong: #2c4660;
+  --ink: #f1eee7;
+  --ink-2: #b2bdc9;
+  --ink-3: #8593a2;
+  --brand: #1c3549;
+  --brand-2: #24425c;
+  --on-brand: #f8f7f4;
+  --gold: #d4bb88;
+  --gold-ink: #d4bb88;
+  --gold-soft: #2a2a22;
+  --ok: #52c48d;
+  --ok-soft: #12302a;
+  --warn: #f0a24e;
+  --warn-soft: #36281a;
+  --bad: #f27b72;
+  --bad-soft: #3a1d22;
+  --focus: #d4bb88;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 16px 48px -12px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-on-brand: var(--on-brand);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-lg);
+  --radius-card: 18px;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  button,
+  [role='button'],
+  a {
+    cursor: pointer;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+  }
+  .dark input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+@layer components {
+  .num {
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+    letter-spacing: -0.01em;
+  }
+  .card {
+    @apply bg-surface rounded-[var(--radius-card)] border border-line;
+    box-shadow: var(--shadow);
+  }
+  .field {
+    @apply w-full rounded-xl border border-line-strong/70 bg-surface px-3.5 py-3 text-[15px] text-ink placeholder:text-ink-3 transition-[border-color,box-shadow] duration-150 outline-none;
+    min-height: 48px;
+  }
+  .field:focus {
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--bad);
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink-2;
+  }
+  .section-title {
+    @apply text-[13px] font-semibold uppercase tracking-wide text-ink-3;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .scroll-x {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+  .flip-rtl:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.anim-page {
+  animation: fade-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-sheet {
+  animation: sheet-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-fade {
+  animation: fade-in 0.18s ease-out;
+}
+@media (min-width: 640px) {
+  .anim-sheet {
+    animation: fade-up 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Printing: only the dedicated print container is shown. */
+#print-root {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  body > *:not(#print-root) {
+    display: none !important;
+  }
+  #print-root {
+    display: block !important;
+  }
+  #print-root img {
+    display: block;
+    width: 100%;
+    height: auto;
+    page-break-after: always;
+    break-after: page;
+  }
+  #print-root img:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+select.field {
+  background-position: left 12px center;
+}
+[dir='ltr'] select.field {
+  background-position: right 12px center;
+}
+
+/* Chromium draws an Arabic-locale date placeholder with each word's letters
+   reversed. Hide the placeholder segments until a date is picked or typed. */
+.date-empty:not(:focus)::-webkit-datetime-edit { color: transparent; }
